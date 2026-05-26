@@ -40,9 +40,9 @@
 // -1 = motor physically inverted → setPinsInverted(true)
 //  1 = normal polarity
 // Also multiplied into homing direction in homeAxis().
-#define DIRECTION_X (-1)
-#define DIRECTION_Y (1)
-#define DIRECTION_Z (1)
+#define DIRECTION_X (1)
+#define DIRECTION_Y (-1)
+#define DIRECTION_Z (-1)
 
 // --- Steps-per-mm (compile-time conversion) ---
 //   steps_per_rev * microstepping / rotation_distance

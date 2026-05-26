@@ -1,4 +1,5 @@
 #include "parser.hpp"
+#include <Arduino.h>
 
 GCodeParser::GCodeParser(MotionCore &motion)
     : motion(motion), modalFeedrate(-1.0) {}
@@ -139,6 +140,15 @@ bool GCodeParser::processLine(const char *line) {
       // M18 – disable stepper motors
       motion.enableMotors(false);
       return true;
+    case 101:
+      // M101 – read humidity sensor (0–100 %)
+      {
+        int val = analogRead(PIN_HUMIDITY);
+        int pct = constrain(map(val, 0, 1023, 0, 100), 0, 100);
+        Serial.print("H:");
+        Serial.println(pct);
+        return true;
+      }
     default:
       return false;
     }

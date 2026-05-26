@@ -22,6 +22,9 @@
 #define PIN_Y_STOP (10)
 #define PIN_Z_STOP (11)
 
+// --- Humidity Sensor (analog input) ---
+#define PIN_HUMIDITY A5
+
 // --- Global Stepper Driver Enable Pin (active LOW) ---
 // LOW  = drivers enabled (motors hold torque)
 // HIGH = drivers disabled (motors freewheel, save power)

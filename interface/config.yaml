@@ -1,0 +1,28 @@
+serial:
+  baudrate: 9600
+  timeout: 2
+
+jogging:
+  step_size: 10.0
+  feedrate: 1500
+
+z_axis:
+  up_position: 0
+  down_position: 30
+
+scan:
+  x_start: 0
+  x_end: 200
+  y_start: 0
+  y_end: 400
+  step: 50
+  probe_z: 30
+  safe_z: 0
+  feed_xy: 2000
+  feed_z: 500
+
+vision:
+  model: yolo11n.pt
+  confidence: 0.3
+  exclude_labels:
+    - vase

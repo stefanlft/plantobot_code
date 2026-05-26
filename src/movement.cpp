@@ -102,47 +102,49 @@ bool MotionCore::goTo(double x, double y, double z) {
 void MotionCore::homeAxis(char axis, float homeSpeed) {
   AccelStepper *stepper;
   int pinStop = -1;
-  int direction = -1;
+  int direction = 1;
 
   switch (axis) {
   case 'x':
   case 'X':
     stepper = &stepperX;
     pinStop = PIN_X_STOP;
-    direction *= DIRECTION_X; // -1 * DIRECTION_X
+    direction = DIRECTION_X; // -1 * DIRECTION_X
     break;
 
   case 'y':
   case 'Y':
     stepper = &stepperY;
     pinStop = PIN_Y_STOP;
-    direction *= DIRECTION_Y;
+    direction = DIRECTION_Y;
     break;
   case 'z':
   case 'Z':
     stepper = &stepperZ;
     pinStop = PIN_Z_STOP;
-    direction *= DIRECTION_Z;
+    direction = DIRECTION_Z;
     break;
   default:
     return; // Unknown axis → silently abort
   }
 
+  stepper->setPinsInverted(direction == 1);
+
   // Phase 1: Fast approach toward endstop
-  stepper->setSpeed(homeSpeed * direction);
+  stepper->setSpeed(-homeSpeed);
   while (digitalRead(pinStop) == HIGH) {
     stepper->runSpeed();
   }
 
   // Phase 2: Back off to release the switch
-  stepper->setSpeed(-homeSpeed * direction);
+  stepper->setSpeed(homeSpeed);
   unsigned long backOffTime = millis();
   while (millis() - backOffTime < 200) {
     stepper->runSpeed();
   }
 
   // Phase 3: Slow crawl for repeatable trigger point
-  stepper->setSpeed((homeSpeed / 4.0) * direction);
+  stepper->setSpeed((-homeSpeed / 4.0));
   while (digitalRead(pinStop) == HIGH) {
     stepper->runSpeed();
   }
@@ -174,10 +176,6 @@ void MotionCore::homeSequence() {
 
   targetX = targetY = targetZ = 0.0;
   currentX = currentY = currentZ = 0.0;
-
-  stepperX.setPinsInverted(DIRECTION_X == -1);
-  stepperY.setPinsInverted(DIRECTION_Y == -1);
-  stepperZ.setPinsInverted(DIRECTION_Z == -1);
 }
 
 // ── loop ─────────────────────────────────────────────────────────
