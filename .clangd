@@ -1,0 +1,17 @@
+Style:
+  IndentWidth: 4
+
+CompileFlags:
+  Add:
+    - "-include"
+    - "Arduino.h"
+  CompilationDatabase: "."
+
+Index:
+  Background: Build
+
+# This forces clangd to look inside the PlatformIO toolchain for standard C/C++ headers
+CompileCommands:
+  QueryDriver:
+    - "/home/stefan/.platformio/packages/toolchain-atmelavr/bin/avr-gcc"
+    - "/home/stefan/.platformio/packages/toolchain-atmelavr/bin/avr-g++"
